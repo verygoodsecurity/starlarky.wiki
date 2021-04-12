@@ -1,1 +1,1 @@
-Welcome to the starlarky wiki!
+Welcome to Larky language definition
