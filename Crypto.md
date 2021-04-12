@@ -41,7 +41,7 @@ print(rsa_key.is_private())
 print(rsa_key.export_key())
 ```
 
-### Supported algorithms
+## Supported algorithms
 * AES-CTR
 * AES
 * DES
