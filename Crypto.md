@@ -40,3 +40,13 @@ rsa_key = RSA.generate(2048)
 print(rsa_key.is_private())
 print(rsa_key.export_key())
 ```
+
+### Supported algorithms
+* AES-CTR
+* AES
+* DES
+* 3DES
+* MD5
+* SHA1
+* SHA512
+* PBKDFv1.5
