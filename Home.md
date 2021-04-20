@@ -1,4 +1,6 @@
-Welcome to Larky language definition
+Welcome to Starlarky language definition
+
+_Note:_ Public Starlarky use is experimental and is a subject to change. We working on bringing you better developer experience. As of now, a lot in Starlarky would be trail and error scenario
 
 ## How to use Larky
 
