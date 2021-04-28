@@ -13,5 +13,9 @@ _Note:_ Public Starlarky use is experimental and is a subject to change. We work
 
 ## Vendor
 
+Vendor support implies Larky implentation of common used python libraries.
+That mean that for method, signature, import, etc references libraries documentation can be used.
+All vendor imports have import with following temaplate - `load("@vendor//...", ...)`
+
 * [Crypto](https://github.com/verygoodsecurity/starlarky/wiki/Crypto)
 * [OpenSSL](https://github.com/verygoodsecurity/starlarky/wiki/OpenSSL)
