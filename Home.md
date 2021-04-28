@@ -14,3 +14,4 @@ _Note:_ Public Starlarky use is experimental and is a subject to change. We work
 ## Vendor
 
 * [Crypto](https://github.com/verygoodsecurity/starlarky/wiki/Crypto)
+* [OpenSSL](https://github.com/verygoodsecurity/starlarky/wiki/OpenSSL)
