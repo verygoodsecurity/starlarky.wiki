@@ -20,4 +20,4 @@ All vendor imports have import with following template - `load("@vendor//...", .
 * [Crypto](https://github.com/verygoodsecurity/starlarky/wiki/Crypto)
 * [OpenSSL](https://github.com/verygoodsecurity/starlarky/wiki/OpenSSL)
 * [Luhn](https://github.com/verygoodsecurity/starlarky/wiki/Luhn)
-* [URL parsing](https://github.com/verygoodsecurity/starlarky/wiki/urlparse)
+* [URL parsing](https://github.com/verygoodsecurity/starlarky/wiki/URL-Parse)
