@@ -1,6 +1,6 @@
 The lark support for hashing is based on PyCryptodome Crypto.Hash package(https://pycryptodome.readthedocs.io/en/latest/src/hash/hash.html#crypto-hash-package)
 
-Example of supported methods
+Example of supported hashing algo:
 ```python
 load("@stdlib//builtins", builtins="builtins")
 load("@stdlib//unittest", "unittest")
