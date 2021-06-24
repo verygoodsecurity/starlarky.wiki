@@ -61,15 +61,74 @@ hmac.update(b("999"))
 print(hmac.hexdigest())
 #>>> 'c7d49ccaae072a775cd168659c52698f'
 
+
+# How to do hashing
+
+```python
+load("@stdlib//builtins", builtins="builtins")
+load("@stdlib//unittest", "unittest")
+load("@vendor//asserts", "asserts")
+load("@vendor//Crypto/Hash/MD5", MD5="MD5")
+load("@vendor//Crypto/Hash/SHA1", SHA1="SHA1")
+load("@vendor//Crypto/Hash/SHA256", SHA256="SHA256")
+load("@vendor//Crypto/Hash/SHA512", SHA512="SHA512")
+load("@vendor//Crypto/Hash/SHA3_256", SHA3_256="SHA3_256")
+load("@vendor//Crypto/Util/py3compat", tobytes="tobytes")
+
+eq = asserts.eq
+
+# MD5:
+    h = MD5.new()
+    h.update(tobytes("hello"))
+    print(h.hexdigest())
+# '5d41402abc4b2a76b9719d911017c592'
+
+# SHA1:
+    h = SHA1.new()
+    h.update(tobytes("hello"))
+    print(h.hexdigest())
+# 'aaf4c61ddcc5e8a2dabede0f3b482cd9aea9434d'
+
+# SHA512:
+    h = SHA512.new()
+    h.update(tobytes("hello"))
+    eq(h.hexdigest())
+# '9b71d224bd62f3785d96d46ad3ea3d73319bfbc2890caadae2dff72519673ca72323c3d99ba5c11d7c7acc6e14b8c5da0c4663475c2e5c3adef46f73bcdec043'
+    
+    h = SHA512.new(tobytes('testtest'), truncate="256")
+    print(h.hexdigest())
+# '14f314274868f80ab1fe84e219c7a0e30e5645593509dc67b50edd2a59d0500d'
+
+    h = SHA512.new(tobytes('testtest'), truncate="224")
+    eq(h.hexdigest())
+# '353f2beed3409bae708d05b8c33dc4b01ce1723194b215f9b0f2f40e'
+
+# SHA3_256:
+    h = SHA3_256.new()
+    h.update(tobytes("Some data"))
+    print(h.hexdigest())
+# '86b8648658d163a47203c7101c327eb8434d741aa4b14b1b3ff9c08ba723bcd1'
+
+    # update_after_digest is false by default, call update() after hexdigest() will throw TypeError
+    asserts.assert_fails(lambda : h.update(tobytes("new text")), ".*?TypeError")
+
+    asserts.assert_fails(lambda : SHA3_256.new(data='test', invalid_key='key'), ".*?TypeError")
+
+    # when update_after_digest is True, call update() after hexdigest() will not throw error
+    h = SHA3_256.new(tobytes("Some data"), update_after_digest=True)
+    h.hexdigest()
+    h.update(tobytes("new text"))
 ```
+
 ## Supported algorithms
 * [HMAC](https://www.pycryptodome.org/en/latest/src/hash/hmac.html)
 * AES-CTR
 * AES
 * DES
 * 3DES
-* MD5
-* SHA1
-* SHA256
-* SHA512
+* [MD5](https://pycryptodome.readthedocs.io/en/latest/src/hash/md5.html)
+* [SHA1](https://pycryptodome.readthedocs.io/en/latest/src/hash/sha1.html)
+* [SHA256](https://pycryptodome.readthedocs.io/en/latest/src/hash/sha256.html)
+* [SHA512](https://pycryptodome.readthedocs.io/en/latest/src/hash/sha512.html)
+* [SHA3-256](https://pycryptodome.readthedocs.io/en/latest/src/hash/sha3_256.html)
 * PBKDFv1.5
