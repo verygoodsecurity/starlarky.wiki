@@ -1,3 +1,6 @@
+Larky support for XML/XPath functionality is based in xml.etree.ElementTree(https://docs.python.org/3/library/xml.etree.elementtree.html#module-xml.etree.ElementTree) lib. Please see documentation for a more detailed method breakdown.
+
+Supported methods:
 
 Example:
 ```python
