@@ -2,6 +2,7 @@ Larky support for XML/XPath functionality is based in xml.etree.ElementTree(http
 
 Supported methods:
 
+
 Example:
 ```python
     parser = SimpleXMLTreeBuilder.TreeBuilder()
@@ -10,6 +11,10 @@ Example:
         parser
     )
     root = tree.getroot()
+    asserts.eq(3, operator.length_hint(root))
+    asserts.eq('one', operator.getitem(root, 0).tag)
+    asserts.eq('two', operator.getitem(root, 1).tag)
+    asserts.eq('three', operator.getitem(root, 2).tag)
     # get top-level elements and children
     asserts.eq(1, len(root.findall(".")))
     asserts.eq(3, len(root.findall("./")))
