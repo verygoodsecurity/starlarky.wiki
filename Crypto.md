@@ -60,7 +60,7 @@ hmac = HMAC.new(b("1234secret"), b("test"))
 hmac.update(b("999"))
 print(hmac.hexdigest())
 #>>> 'c7d49ccaae072a775cd168659c52698f'
-
+```
 
 # How to do hashing
 
