@@ -42,11 +42,12 @@ def SHA3_256_test():
     h = SHA3_256.new()
     h.update(b("Some data"))
     eq(h.hexdigest(), '86b8648658d163a47203c7101c327eb8434d741aa4b14b1b3ff9c08ba723bcd1')
-    # update_after_digest is false by default
+    # update_after_digest is false by default, call update() after hexdigest() will throw TypeError
     asserts.assert_fails(lambda : h.update(b("new text")), ".*?TypeError")
 
     asserts.assert_fails(lambda : SHA3_256.new(data='test', invalid_key='key'), ".*?TypeError")
 
+    # when update_after_digest is True, call update() after hexdigest() will not throw error
     h = SHA3_256.new(b("Some data"), update_after_digest=True)
     h.hexdigest()
     h.update(b("new text"))
