@@ -62,7 +62,7 @@ print(hmac.hexdigest())
 #>>> 'c7d49ccaae072a775cd168659c52698f'
 ```
 
-# How to do hashing
+### How to do hashing
 
 ```python
 load("@stdlib//builtins", builtins="builtins")
