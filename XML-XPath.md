@@ -1,0 +1,44 @@
+
+Example:
+```python
+    parser = SimpleXMLTreeBuilder.TreeBuilder()
+    tree = parse(
+        '<doc level="A"><one level="B">One</one><two level="B">Two</two>hm<three>Three</three></doc>',
+        parser
+    )
+    root = tree.getroot()
+    # get top-level elements and children
+    asserts.eq(1, len(root.findall(".")))
+    asserts.eq(3, len(root.findall("./")))
+    asserts.eq(3, len(root.findall("./*")))
+    # get basic expression with tag and text
+    asserts.eq('one', root.findall("./one")[0].tag)
+    asserts.eq('One', root.findall("./one")[0].text)
+    # get attrib
+    asserts.eq('A', root.findall(".")[0].attrib['level'])
+
+
+    tree = parse(
+        '<data><actress name="Jenny"><tv>5</tv><born>1989</born></actress><actor name="Tim"><tv>3</tv><born>1990</born></actor><actor name="John"><film>8</film><born>1984</born></actor></data>',
+        parser
+    )
+    root = tree.getroot()
+    asserts.eq(3, operator.length_hint(root))
+    asserts.eq('one', operator.getitem(root, 0).tag)
+    asserts.eq('two', operator.getitem(root, 1).tag)
+    asserts.eq('three', operator.getitem(root, 2).tag)
+    # get grand-children
+    asserts.eq(4, len(root.findall("./actor/*")))
+    asserts.eq('5', root.findall("./actress/tv")[0].text)
+    # get all descendant
+    asserts.eq(9, len(root.findall(".//")))
+    asserts.eq(2, len(root.findall(".//tv")))
+    asserts.eq(4, len(root.findall("./actor//")))
+    asserts.eq(0, len(root.findall("./actress//film")))
+    # get children in certain position
+    asserts.eq(0, len(root.findall(".//tv[2]")))
+    asserts.eq(2, len(root.findall(".//tv[1]")))
+    asserts.eq(1, len(root.findall("./actress[1]")))
+    asserts.eq('1984', root.findall("./actor[2]/born")[0].text)
+    asserts.eq('8', root.findall("./actor/film[1]")[0].text)
+```
