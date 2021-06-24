@@ -66,7 +66,6 @@ print(hmac.hexdigest())
 
 ```python
 load("@stdlib//builtins", builtins="builtins")
-load("@stdlib//unittest", "unittest")
 load("@vendor//asserts", "asserts")
 load("@vendor//Crypto/Hash/MD5", MD5="MD5")
 load("@vendor//Crypto/Hash/SHA1", SHA1="SHA1")
