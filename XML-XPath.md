@@ -5,11 +5,19 @@ Supported methods:
 
 Example:
 ```python
+load("@stdlib//builtins", "builtins")
+load("@stdlib//io/StringIO", "StringIO")
+load("@stdlib//larky", "larky")
+load("@stdlib//types", "types")
+load("@stdlib//operator", operator="operator")
+load("@stdlib//unittest", "unittest")
+load("@stdlib//xml/etree/ElementTree", ElementTree="ElementTree")
+load("@vendor//asserts", "asserts")
+load("@vendor//elementtree/SimpleXMLTreeBuilder", SimpleXMLTreeBuilder="SimpleXMLTreeBuilder")
+
     parser = SimpleXMLTreeBuilder.TreeBuilder()
-    tree = parse(
-        '<doc level="A"><one level="B">One</one><two level="B">Two</two>hm<three>Three</three></doc>',
-        parser
-    )
+    f = StringIO('<doc level="A"><one level="B">One</one><two level="B">Two</two>hm<three>Three</three></doc>')
+    tree = ElementTree.parse(f, parser=parser)
     root = tree.getroot()
     asserts.eq(3, operator.length_hint(root))
     asserts.eq('one', operator.getitem(root, 0).tag)
@@ -26,10 +34,9 @@ Example:
     asserts.eq('A', root.findall(".")[0].attrib['level'])
 
 
-    tree = parse(
-        '<data><actress name="Jenny"><tv>5</tv><born>1989</born></actress><actor name="Tim"><tv>3</tv><born>1990</born></actor><actor name="John"><film>8</film><born>1984</born></actor></data>',
-        parser
-    )
+    parser = SimpleXMLTreeBuilder.TreeBuilder()
+    f = StringIO('<data><actress name="Jenny"><tv>5</tv><born>1989</born></actress><actor name="Tim"><tv>3</tv><born>1990</born></actor><actor name="John"><film>8</film><born>1984</born></actor></data>')
+    tree = ElementTree.parse(f, parser=parser)
     root = tree.getroot()
     asserts.eq(3, operator.length_hint(root))
     asserts.eq('one', operator.getitem(root, 0).tag)
