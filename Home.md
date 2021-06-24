@@ -21,3 +21,4 @@ All vendor imports have import with following template - `load("@vendor//...", .
 * [OpenSSL](https://github.com/verygoodsecurity/starlarky/wiki/OpenSSL)
 * [Luhn](https://github.com/verygoodsecurity/starlarky/wiki/Luhn)
 * [URL parsing](https://github.com/verygoodsecurity/starlarky/wiki/URL-Parse)
+* [XML/Xpath](https://github.com/verygoodsecurity/starlarky/wiki/XML-XPath)
