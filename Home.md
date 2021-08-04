@@ -18,7 +18,8 @@ That mean that for method, signature, import, etc references libraries documenta
 All vendor imports have import with following template - `load("@vendor//...", ...)`
 
 * [Crypto](https://github.com/verygoodsecurity/starlarky/wiki/Crypto)
-* [OpenSSL](https://github.com/verygoodsecurity/starlarky/wiki/OpenSSL)
+* [Jose](https://pypi.org/project/python-jose/)
 * [Luhn](https://github.com/verygoodsecurity/starlarky/wiki/Luhn)
+* [OpenSSL](https://github.com/verygoodsecurity/starlarky/wiki/OpenSSL)
 * [URL parsing](https://github.com/verygoodsecurity/starlarky/wiki/URL-Parse)
 * [XML/Xpath](https://github.com/verygoodsecurity/starlarky/wiki/XML-XPath)
