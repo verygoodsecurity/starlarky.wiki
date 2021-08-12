@@ -41,6 +41,22 @@ print(rsa_key.is_private())
 print(rsa_key.export_key())
 ```
 
+### How to do AES
+
+```python
+load("@stdlib//base64", "base64")
+load("@vendor//Crypto/Cipher/AES", AES="AES")
+load("@vendor//Crypto/Util/Padding", pad="pad")
+load("@vendor//asserts","asserts")
+
+def Test_AES_cbc_128_pkcs7():
+    iv  = b("0000000000000000")
+    cipher = AES.new(b("testtesttesttest"), AES.MODE_CBC, iv)
+    pt = pad(b("1234123412341234"), 16)
+    ct = cipher.encrypt(pt)
+    asserts.eq(base64.b64encode(ct), b('CcP0yurcHgtVlLlSxNjqzRoJmTdtEo9dac49kXDGHOQ='))
+
+
 ### How to create HMAC
 
 ```python
