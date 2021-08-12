@@ -56,6 +56,7 @@ def Test_AES_cbc_128_pkcs7():
     ct = cipher.encrypt(pt)
     asserts.eq(base64.b64encode(ct), b('CcP0yurcHgtVlLlSxNjqzRoJmTdtEo9dac49kXDGHOQ='))
 
+```
 
 ### How to create HMAC
 
