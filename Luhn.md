@@ -14,4 +14,4 @@ To generate a Luhn checksum digit for a string of digits:
 
 To generate the checksum digit above and append it to the string:
 
-`luhn.append('53461861341123')` returns '53461861341123'
+`luhn.append('53461861341123')` returns '534618613411234'
