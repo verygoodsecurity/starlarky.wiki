@@ -23,3 +23,25 @@ All vendor imports have import with following template - `load("@vendor//...", .
 * [OpenSSL](https://github.com/verygoodsecurity/starlarky/wiki/OpenSSL)
 * [URL parsing](https://github.com/verygoodsecurity/starlarky/wiki/URL-Parse)
 * [XML/Xpath](https://github.com/verygoodsecurity/starlarky/wiki/XML-XPath)
+
+## Python PIP Requirements to Emulate Local Development Environment for Larky
+
+```txt
+pycryptodome==3.10.1
+lxml==4.5.2
+defusedxml==0.7.1
+cryptography==35.0.0
+pyiso8583==2.1.0
+python-jose[cryptography]
+option==1.0.3
+past==0.11.1
+future==0.18.2
+six==1.16.0
+assertpy==1.1
+xmlsig==0.1.7
+multidict==5.2.0
+jsonpath-ng==1.5.3
+luhn==0.2.0
+```
+
+[Up to date list](https://gist.github.com/mahmoudimus/ed02cd40018116b4436319649860c30d)
