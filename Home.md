@@ -26,7 +26,7 @@ All vendor imports have import with following template - `load("@vendor//...", .
 
 ## Can I just develop in Python?
 
-Yes, in fact, this is the recommended workflow. **It is considered a bug if your python development experience is not consistent with the Larky environment. ** 
+Yes, in fact, this is the recommended workflow. **It is considered a bug if your python development experience is not consistent with the Larky environment.** 
 
 Please file an issue [https://github.com/verygoodsecurity/starlarky/issues](https://github.com/verygoodsecurity/starlarky/issues) if this is not the case!
 
