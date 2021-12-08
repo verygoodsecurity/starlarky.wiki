@@ -34,7 +34,6 @@ cryptography==35.0.0
 pyiso8583==2.1.0
 python-jose[cryptography]
 option==1.0.3
-past==0.11.1
 future==0.18.2
 six==1.16.0
 assertpy==1.1
