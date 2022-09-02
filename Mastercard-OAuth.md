@@ -5,12 +5,14 @@ load("@vendor//MasterCard/oauth1", OAuth="OAuth", OAuthParameters="OAuthParamete
     authenticationutils="authenticationutils", util="coreutils")
 ```
 
-## Caveats to be aware of and key differences
+# Caveats to be aware of and key differences
 
 This library is a ported version of the [MasterCard oauth1-signer-python](https://github.com/Mastercard/oauth1-signer-python) library. Functionality centered around the python `requests` module were not ported as this is not available in Larky. Additionally, all functions that require a timestamp have an added function argument for the timestamp, since Larky does not have access to the system clock nor access to any `time` APIs. 
 
 
-### Load Signing Key
+# Usage
+
+## Load Signing Key
 
 ```
 signing_key_pem = <Private Key PEM>
@@ -82,7 +84,7 @@ If you are using the previous VGS MasterCard OAuth decryption function, then you
 
 Note: The inclusion of the HTTP Request object means you no longer need to include the `hostname` parameter. 
 
-#### Before: 
+Before: 
 
 ```
 - name: github.com/verygoodsecurity/common/utils/auth/mastercard/SetAuthHeader
@@ -92,7 +94,7 @@ Note: The inclusion of the HTTP Request object means you no longer need to inclu
     hostname: 'ctx.hostName'
 ```
 
-#### After: 
+After: 
 
 ```
 operations:
