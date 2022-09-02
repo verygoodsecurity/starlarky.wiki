@@ -19,7 +19,7 @@ signing_key_pem = <Private Key PEM>
 signing_key = authenticationutils.load_signing_key(signing_key_pem)
 ```
 
-### Build a base string
+## Build a base string
 
 ```
 signing_key = authenticationutils.load_signing_key(_signing_key)
@@ -37,13 +37,13 @@ oauth_parameters.set_oauth_body_hash(encoded_hash)
 base_string = OAuth().get_base_string(url, method, oauth_parameters.get_base_parameters_dict())
 ```
 
-### Sign a message
+## Sign a message
 
 ```
 signature = OAuth().sign_message(base_string, signing_key_pem)
 ```
 
-### Get the Authorization Header For a Request
+## Get the Authorization Header For a Request
 
 ```
 """
@@ -61,7 +61,7 @@ header = OAuth().get_authorization_header('https://www.example.mastercard.com", 
 ```
 
 
-### Setting the Authorization Header with Larky
+## Setting the Authorization Header with Larky
 
 ```
 def process(input, ctx):
@@ -75,7 +75,7 @@ def process(input, ctx):
     return input
 ``` 
 
-### VGS Legacy Decrypt Operation
+## VGS Legacy Decrypt Operation
 
 If you are using the previous VGS MasterCard OAuth decryption function, then you can enter those same function arguments as keyword arguments in the `vgs_legacy_signature()` function. In addition to the keyword arguments, two additional parameters are required:
 
